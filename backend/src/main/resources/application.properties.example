@@ -1,0 +1,26 @@
+# ===================================================================
+# Lovely Chicken - Configuración del Backend
+# Copiar este archivo a application.properties y ajustar los valores locales.
+# ===================================================================
+
+# Servidor
+server.port=9494
+
+# Conexión a Base de Datos (Microsoft SQL Server)
+# Ajustar nombre de host, instancia (ej. SQLEXPRESS) y base de datos
+spring.datasource.url=jdbc:sqlserver://localhost\\SQLEXPRESS:1433;databaseName=LovelyChickenDB;encrypt=true;trustServerCertificate=true;
+spring.datasource.username=sa
+spring.datasource.password=TuContraseña123!
+spring.datasource.driver-class-name=com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+# Hibernate / JPA
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.SQLServerDialect
+
+# Seguridad / JWT
+# Clave HMAC-SHA256 codificada en Base64 (mínimo 256 bits)
+jwt.secret=NGVhM2Y2YTgyNWQ2MmYxNjFjYmFkMjM0YTMzYjdhMjg1MzAxOTU0ZmFlYmVkMTM1MDZlMTUzMDJjMWJhYjE3Zg==
+# Tiempo de expiración en milisegundos (24 horas = 86400000 ms)
+jwt.expiration=86400000
