@@ -5,10 +5,12 @@ import com.upn.lovelychickenbackend.repository.IGenericRepository;
 import com.upn.lovelychickenbackend.repository.IProductRepository;
 import com.upn.lovelychickenbackend.service.IProductService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@Transactional(readOnly = true)
 public class ProductService
         extends GenericService<Product, Integer>
         implements IProductService {
