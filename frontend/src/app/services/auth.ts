@@ -1,6 +1,7 @@
-import { Service, inject, signal } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 interface LoginRequest {
   username: string;
@@ -11,11 +12,13 @@ interface LoginResponse {
   token: string;
 }
 
-@Service()
+@Injectable({
+  providedIn: 'root',
+})
 export class AuthService {
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'http://localhost:9494/api/auth';
+  private readonly apiUrl = `${environment.apiUrl}/auth`;
 
   private readonly tokenKey = 'lovely_token';
 

@@ -1,14 +1,17 @@
-import { Service, inject } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 import { DiningTable } from '../model/dining-table';
+import { environment } from '../../environments/environment';
 
-@Service()
+@Injectable({
+  providedIn: 'root',
+})
 export class DiningTableService {
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'http://localhost:9494/api/dining-tables';
+  private readonly apiUrl = `${environment.apiUrl}/dining-tables`;
 
   findAll(): Observable<DiningTable[]> {
     return this.http.get<DiningTable[]>(this.apiUrl);

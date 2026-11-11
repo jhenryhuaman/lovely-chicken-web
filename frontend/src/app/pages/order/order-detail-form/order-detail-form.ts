@@ -1,4 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
@@ -52,6 +53,8 @@ export class OrderDetailForm {
 
   private readonly router = inject(Router);
 
+  private readonly destroyRef = inject(DestroyRef);
+
   readonly orders = signal<Order[]>([]);
 
   readonly products = signal<Product[]>([]);
@@ -91,13 +94,17 @@ export class OrderDetailForm {
       this.loadDetail(this.detailId);
     }
 
-    this.form.controls.productId.valueChanges.subscribe(() => {
-      this.recalculate();
-    });
+    this.form.controls.productId.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.recalculate();
+      });
 
-    this.form.controls.quantity.valueChanges.subscribe(() => {
-      this.recalculate();
-    });
+    this.form.controls.quantity.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.recalculate();
+      });
   }
 
   private loadOrders(): void {

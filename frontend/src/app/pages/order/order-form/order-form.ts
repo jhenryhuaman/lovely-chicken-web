@@ -1,4 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
@@ -45,6 +46,8 @@ export class OrderForm {
 
   private readonly router = inject(Router);
 
+  private readonly destroyRef = inject(DestroyRef);
+
   readonly tables = signal<DiningTable[]>([]);
 
   readonly editing = signal<boolean>(false);
@@ -80,11 +83,13 @@ export class OrderForm {
       this.loadOrder(this.orderId);
     }
 
-    this.form.controls.orderType.valueChanges.subscribe((type) => {
-      if (type === 'LLEVAR') {
-        this.form.controls.diningTableId.setValue(0);
-      }
-    });
+    this.form.controls.orderType.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((type) => {
+        if (type === 'LLEVAR') {
+          this.form.controls.diningTableId.setValue(0);
+        }
+      });
   }
 
   private loadTables(): void {

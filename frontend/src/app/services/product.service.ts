@@ -1,13 +1,16 @@
-import { Service, inject } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Product } from '../model/product';
+import { environment } from '../../environments/environment';
 
-@Service()
+@Injectable({
+  providedIn: 'root',
+})
 export class ProductService {
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'http://localhost:9494/api/products';
+  private readonly apiUrl = `${environment.apiUrl}/products`;
 
   findAll(): Observable<Product[]> {
     return this.http.get<Product[]>(this.apiUrl);

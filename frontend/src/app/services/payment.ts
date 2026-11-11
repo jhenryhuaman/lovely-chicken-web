@@ -1,14 +1,17 @@
-import { Service, inject } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 import { Payment } from '../model/payment';
+import { environment } from '../../environments/environment';
 
-@Service()
+@Injectable({
+  providedIn: 'root',
+})
 export class PaymentService {
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'http://localhost:9494/api/payments';
+  private readonly apiUrl = `${environment.apiUrl}/payments`;
 
   findAll(): Observable<Payment[]> {
     return this.http.get<Payment[]>(this.apiUrl);

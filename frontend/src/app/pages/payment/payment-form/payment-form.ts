@@ -1,4 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
@@ -45,6 +46,8 @@ export class PaymentForm {
 
   private readonly router = inject(Router);
 
+  private readonly destroyRef = inject(DestroyRef);
+
   readonly orders = signal<Order[]>([]);
 
   readonly editing = signal<boolean>(false);
@@ -80,15 +83,17 @@ export class PaymentForm {
       this.loadPayment(this.paymentId);
     }
 
-    this.form.controls.orderId.valueChanges.subscribe((orderId) => {
-      const order = this.orders().find((item) => item.idOrder === orderId);
+    this.form.controls.orderId.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((orderId) => {
+        const order = this.orders().find((item) => item.idOrder === orderId);
 
-      if (order) {
-        this.form.controls.amount.setValue(Number(order.total), {
-          emitEvent: false,
-        });
-      }
-    });
+        if (order) {
+          this.form.controls.amount.setValue(Number(order.total), {
+            emitEvent: false,
+          });
+        }
+      });
   }
 
   private loadOrders(): void {
