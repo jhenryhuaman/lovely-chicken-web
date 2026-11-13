@@ -27,7 +27,7 @@ cd backend
 .\mvnw.cmd spring-boot:run
 ```
 
-> Las credenciales de base de datos deben configurarse localmente. No subir secretos al repositorio.
+> Las credenciales de base de datos se configuran localmente copiando `backend/src/main/resources/application.properties.example` a `application.properties`. El script DDL con datos semilla se encuentra en `docs/db/schema.sql`.
 
 ## Frontend
 
@@ -69,6 +69,7 @@ Abrir: `http://localhost:4200`
 - Guard sin token: redirección a `/login`
 - Logout: eliminación del token y redirección a login
 
-## Autor responsable de esta versión
+## Autores del proyecto
 
-Jhenry Huamán Guevara
+- Alejandro Cajo
+- Jhenry Huamán Guevara
