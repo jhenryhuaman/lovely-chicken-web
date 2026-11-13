@@ -1,7 +1,9 @@
 package com.upn.lovelychickenbackend.dto;
 
+import jakarta.validation.constraints.NotBlank;
+
 public record LoginRequest(
-        String username,
-        String password
+        @NotBlank(message = "El usuario es obligatorio") String username,
+        @NotBlank(message = "La contraseña es obligatoria") String password
 ) {
 }

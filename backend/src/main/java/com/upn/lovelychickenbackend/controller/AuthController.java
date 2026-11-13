@@ -3,6 +3,7 @@ package com.upn.lovelychickenbackend.controller;
 import com.upn.lovelychickenbackend.dto.LoginRequest;
 import com.upn.lovelychickenbackend.dto.LoginResponse;
 import com.upn.lovelychickenbackend.security.JwtService;
+import jakarta.validation.Valid;
 
 import org.springframework.http.ResponseEntity;
 
@@ -34,7 +35,7 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(
-            @RequestBody LoginRequest request
+            @Valid @RequestBody LoginRequest request
     ) {
 
         Authentication authenticationRequest =

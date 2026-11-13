@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { ProductService } from '../../../services/product.service';
@@ -17,6 +17,7 @@ export class ProductList {
   private readonly productService = inject(ProductService);
 
   readonly products = signal<Product[]>([]);
+  readonly productCount = computed(() => this.products().length);
   readonly loading = signal(true);
   readonly errorMessage = signal('');
 
@@ -30,7 +31,10 @@ export class ProductList {
 
     this.productService.findAll().subscribe({
       next: (data) => {
-        this.products.set(data);
+        // A: mutación silenciosa; no invalida el contador computed.
+        // this.products().splice(0, this.products().length, ...data);
+        // B: nueva referencia; notifica a los consumidores de la señal.
+        this.products.set([...data]);
         this.loading.set(false);
       },
       error: () => {

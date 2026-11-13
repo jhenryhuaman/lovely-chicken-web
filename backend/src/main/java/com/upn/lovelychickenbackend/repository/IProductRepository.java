@@ -19,4 +19,10 @@ public interface IProductRepository
     );
 
     List<Product> findByNameContainingIgnoreCase(String name);
+
+    @Query("SELECT p FROM Product p WHERE p.category = :category AND p.available = :available")
+    List<Product> findByCategoryAndAvailability(
+            @Param("category") String category,
+            @Param("available") Boolean available
+    );
 }

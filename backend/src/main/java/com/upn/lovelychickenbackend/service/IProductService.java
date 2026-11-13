@@ -12,4 +12,6 @@ public interface IProductService
     List<Product> findByAvailability(Boolean available) throws Exception;
 
     List<Product> findByName(String name) throws Exception;
+
+    List<Product> findByCategoryAndAvailability(String category, Boolean available) throws Exception;
 }

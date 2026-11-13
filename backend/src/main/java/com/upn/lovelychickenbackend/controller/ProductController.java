@@ -93,4 +93,12 @@ public class ProductController {
                 service.findByName(name)
         );
     }
+
+    @GetMapping("/filter")
+    public ResponseEntity<List<Product>> findByCategoryAndAvailability(
+            @RequestParam String category,
+            @RequestParam Boolean available
+    ) throws Exception {
+        return ResponseEntity.ok(service.findByCategoryAndAvailability(category, available));
+    }
 }

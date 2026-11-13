@@ -38,4 +38,9 @@ public class ProductService
     public List<Product> findByName(String name) throws Exception {
         return repository.findByNameContainingIgnoreCase(name);
     }
+
+    @Override
+    public List<Product> findByCategoryAndAvailability(String category, Boolean available) throws Exception {
+        return repository.findByCategoryAndAvailability(category, available);
+    }
 }

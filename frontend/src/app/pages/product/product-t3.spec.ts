@@ -1,0 +1,43 @@
+import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
+import { ProductList } from './product-list/product-list';
+import { ProductForm } from './product-form/product-form';
+const url = 'http://localhost:9494/api/products';
+describe('T3 Componente 3', () => {
+  beforeEach(() => TestBed.configureTestingModule({providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()]}));
+  afterEach(() => TestBed.inject(HttpTestingController).verify());
+  it('observa contador desde primer render y tarjetas después de HTTP', async () => {
+    const f = TestBed.createComponent(ProductList);
+    await f.whenStable();
+    expect(f.nativeElement.textContent).toContain('Total de productos: 0');
+    TestBed.inject(HttpTestingController).expectOne(url).flush([{idProduct: 1, name: 'Pollo', description: 'Válida', price: 10, category: 'POLLO', available: true}]);
+    await f.whenStable();
+    const cards = f.nativeElement.querySelectorAll('app-product-card').length;
+    const count = f.componentInstance.productCount();
+    console.log(`OBSERVADO tarjetas=${cards}, contador=${count}`);
+    expect(cards).toBe(1);
+    expect(count).toBe(1);
+  });
+  it('precio cero muestra mensaje y no envía POST; 0.01 es válido', async () => {
+    const f = TestBed.createComponent(ProductForm);
+    await f.whenStable();
+    f.componentInstance.form.patchValue({name: 'Pollo', description: 'Válida', category: 'POLLO', price: 0});
+    const input = f.nativeElement.querySelector('input[formControlName="price"]');
+    input.value = '0';
+    input.dispatchEvent(new Event('input'));
+    input.dispatchEvent(new Event('blur'));
+    await f.whenStable();
+    const button = f.nativeElement.querySelector('button[type="submit"]');
+    expect(button.disabled).toBe(true);
+    button.click();
+    f.nativeElement.querySelector('form').dispatchEvent(new Event('submit', {bubbles: true, cancelable: true}));
+    await f.whenStable();
+    expect(f.nativeElement.querySelector('mat-error')?.textContent).toContain('El precio debe ser mayor que 0.');
+    TestBed.inject(HttpTestingController).expectNone(r => r.method === 'POST' && r.url === url);
+    expect(f.componentInstance.form.controls.price.errors).toEqual({min: {min: 0.01, actual: 0}});
+    f.componentInstance.form.controls.price.setValue(0.01);
+    expect(f.componentInstance.form.valid).toBe(true);
+  });
+});
