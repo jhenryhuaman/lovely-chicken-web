@@ -1,0 +1,7 @@
+target/
+*.log
+src/main/resources/application.properties
+src/main/resources/application-*.properties
+.idea/
+.vscode/
+.git/

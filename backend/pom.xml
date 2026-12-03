@@ -16,6 +16,7 @@
     <groupId>com.upn</groupId>
     <artifactId>lovely-chicken-backend</artifactId>
     <version>0.0.1-SNAPSHOT</version>
+    <packaging>war</packaging>
 
     <name>lovely-chicken-backend</name>
     <description>Backend del sistema web de gestión de pedidos de Lovely Chicken</description>
@@ -37,6 +38,13 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+
+        <!-- Tomcat provisto por el servidor externo (Apache Tomcat 11) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-tomcat</artifactId>
+            <scope>provided</scope>
         </dependency>
 
         <!-- Validaciones -->

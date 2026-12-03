@@ -24,3 +24,6 @@ spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.SQLServerDialect
 jwt.secret=NGVhM2Y2YTgyNWQ2MmYxNjFjYmFkMjM0YTMzYjdhMjg1MzAxOTU0ZmFlYmVkMTM1MDZlMTUzMDJjMWJhYjE3Zg==
 # Tiempo de expiración en milisegundos (24 horas = 86400000 ms)
 jwt.expiration=86400000
+
+# CORS (orígenes permitidos separados por coma)
+cors.allowed-origins=http://localhost:4200

@@ -15,6 +15,7 @@
 **/dist/
 
 # Archivos sensibles
+.env
 **/application.properties
 **/application-*.properties
 **/application.yml
